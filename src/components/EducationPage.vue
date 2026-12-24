@@ -1,44 +1,31 @@
 <script setup lang="ts">
-import { OrbitControls, useTexture } from '@tresjs/cientos'
-import { TresCanvas } from '@tresjs/core'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { ArrowRight } from '@lucide/vue'
 
-const prefersReducedMotion = ref(false)
-let motionQuery: MediaQueryList | undefined
-
-function updateMotionPreference() {
-  prefersReducedMotion.value = motionQuery?.matches ?? false
-}
-
-onMounted(() => {
-  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-  updateMotionPreference()
-  motionQuery.addEventListener('change', updateMotionPreference)
-})
-
-onUnmounted(() => {
-  motionQuery?.removeEventListener('change', updateMotionPreference)
-})
-
-const shouldAutoRotate = computed(() => !prefersReducedMotion.value)
-const { state: globeTexture, isLoading: isTextureLoading } = useTexture('/education/globe.jpg')
+const universityUrl = 'https://www.uny.ac.id/'
 </script>
 
 <template>
-  <section tabindex="-1" aria-label="Education" class="relative z-10 min-h-0 flex-1 overflow-y-auto px-6 py-10 sm:px-12 lg:flex lg:items-center lg:overflow-visible lg:px-16 lg:py-0">
+  <section id="education" aria-labelledby="education-title" class="relative scroll-mt-14 overflow-hidden px-6 py-24 sm:px-12 lg:px-16">
     <img
       src="/education/graduation-new.png"
       alt=""
       aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full opacity-10"
+      class="education-backdrop pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full opacity-10"
     />
 
-    <div class="relative z-10 w-full max-w-6xl lg:pr-[44%]">
+    <div class="relative z-10 mx-auto w-full max-w-6xl lg:min-h-[560px] lg:pr-[44%]">
       <div>
-        <p class="text-sm font-semibold tracking-[0.14em] text-accent-ink uppercase">Education</p>
-        <h1 class="mt-5 text-4xl font-semibold tracking-[-0.055em] text-ink sm:text-5xl lg:text-6xl">Yogyakarta State University</h1>
-        <p class="mt-3 text-lg text-ink-2">Bachelor of Sport Science</p>
-        <p class="mt-1 text-sm font-semibold tracking-[0.14em] text-ink-3 uppercase">2016 — 2020 · GPA 3.49</p>
+        <h2 id="education-title" class="section-title">Education</h2>
+        <h3 class="mt-8 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">Yogyakarta State University</h3>
+        <p class="mt-2 text-lg text-ink-2">Bachelor of Sport Science</p>
+        <p class="mt-1 flex items-center gap-2 text-sm font-semibold tracking-[0.14em] text-ink-3 uppercase">
+          <span>2016</span>
+          <ArrowRight :size="16" :stroke-width="2.2" aria-hidden="true" />
+          <span class="sr-only">to</span>
+          <span>2020</span>
+          <span aria-hidden="true">·</span>
+          <span>GPA 3.49</span>
+        </p>
         <ul class="mt-8 max-w-xl space-y-3 text-base leading-7 text-ink-2">
           <li>Studied professional football coaching science, athlete anatomy, and performance-focused training methods.</li>
           <li>Assisted national coaching license events by analyzing training programs and serving as a demonstration model.</li>
@@ -46,98 +33,52 @@ const { state: globeTexture, isLoading: isTextureLoading } = useTexture('/educat
         </ul>
       </div>
 
-      <div class="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-25 lg:pointer-events-auto lg:absolute lg:inset-auto lg:right-0 lg:top-1/2 lg:z-20 lg:h-[560px] lg:w-[42vw] lg:max-w-[680px] lg:-translate-y-1/2 lg:cursor-grab lg:overflow-visible lg:opacity-100 lg:active:cursor-grabbing">
-        <TresCanvas :dpr="[1, 2]" :alpha="true" :clear-alpha="0">
-          <TresPerspectiveCamera :position="[3.8, 2.8, 5.5]" :fov="42" :look-at="[0, 0, 0]" />
-          <OrbitControls :enable-damping="true" :damping-factor="0.08" :enable-pan="false" :enable-zoom="false" :auto-rotate="shouldAutoRotate" :auto-rotate-speed="0.8" />
-          <TresAmbientLight :intensity="1.4" />
-          <TresDirectionalLight :position="[4, 6, 3]" :intensity="2.2" color="#fff4ea" />
-          <TresPointLight :position="[-3, 1, -2]" :intensity="6" color="#ff5a1f" />
-
-          <TresGroup :rotation="[0.2, -0.4, 0]">
-            <TresMesh>
-              <TresSphereGeometry :args="[1.3, 48, 48]" />
-              <TresMeshStandardMaterial
-                :map="isTextureLoading ? null : globeTexture"
-                :emissive-map="isTextureLoading ? null : globeTexture"
-                emissive="#ffffff"
-                :emissive-intensity="0.4"
-                color="#ffffff"
-                :metalness="0.1"
-                :roughness="0.55"
-              />
-            </TresMesh>
-            <TresGroup :rotation="[0.35, 0.5, 0.05]">
-              <TresMesh>
-                <TresTorusGeometry :args="[1.85, 0.012, 8, 64]" />
-                <TresMeshBasicMaterial color="#1c1b19" transparent :opacity="0.18" />
-              </TresMesh>
-              <TresGroup :position="[-0.633, 1.738, 0]" :rotation="[0.15, 0.55, 0]">
-                <TresMesh :rotation="[0, 0.78, 0]">
-                  <TresBoxGeometry :args="[0.5, 0.04, 0.5]" />
-                  <TresMeshStandardMaterial color="#1c1b19" :metalness="0.55" :roughness="0.25" />
-                </TresMesh>
-                <TresMesh :position="[0, -0.14, 0]">
-                  <TresCylinderGeometry :args="[0.14, 0.16, 0.24, 16]" />
-                  <TresMeshStandardMaterial color="#ff5a1f" :metalness="0.75" :roughness="0.2" />
-                </TresMesh>
-              </TresGroup>
-            </TresGroup>
-
-            <TresGroup :rotation="[-0.25, -0.35, 0.15]">
-              <TresMesh>
-                <TresTorusGeometry :args="[2.05, 0.012, 8, 64]" />
-                <TresMeshBasicMaterial color="#ff5a1f" transparent :opacity="0.3" />
-              </TresMesh>
-              <TresMesh :position="[1.858, 0.866, 0]" :rotation="[0.4, 0.5, 0]">
-                <TresBoxGeometry :args="[0.3, 0.3, 0.3]" />
-                <TresMeshBasicMaterial color="#1c1b19" wireframe />
-              </TresMesh>
-            </TresGroup>
-
-            <TresGroup :rotation="[0.5, -0.6, -0.1]">
-              <TresMesh>
-                <TresTorusGeometry :args="[2.25, 0.012, 8, 64]" />
-                <TresMeshBasicMaterial color="#1c1b19" transparent :opacity="0.18" />
-              </TresMesh>
-              <TresMesh :position="[-0.77, -2.114, 0]">
-                <TresSphereGeometry :args="[0.24, 20, 20]" />
-                <TresMeshStandardMaterial color="#f8fafc" :metalness="0.2" :roughness="0.45" />
-              </TresMesh>
-            </TresGroup>
-
-            <TresMesh :position="[2.48, 1.4, -0.62]">
-              <TresSphereGeometry :args="[0.05, 12, 12]" />
-              <TresMeshBasicMaterial color="#ff5a1f" />
-            </TresMesh>
-            <TresMesh :position="[-2.33, -0.93, 1.24]">
-              <TresSphereGeometry :args="[0.04, 12, 12]" />
-              <TresMeshBasicMaterial color="#1c1b19" />
-            </TresMesh>
-            <TresMesh :position="[1.4, -1.71, -1.55]">
-              <TresSphereGeometry :args="[0.06, 12, 12]" />
-              <TresMeshBasicMaterial color="#fbbf24" />
-            </TresMesh>
-            <TresMesh :position="[-1.47, 2.02, 0.47]">
-              <TresSphereGeometry :args="[0.045, 12, 12]" />
-              <TresMeshBasicMaterial color="#ff5a1f" />
-            </TresMesh>
-            <TresMesh :position="[2.02, -0.31, 1.86]">
-              <TresSphereGeometry :args="[0.05, 12, 12]" />
-              <TresMeshBasicMaterial color="#ff5a1f" />
-            </TresMesh>
-            <TresMesh :position="[-1.86, 0.16, -1.71]">
-              <TresSphereGeometry :args="[0.04, 12, 12]" />
-              <TresMeshBasicMaterial color="#1c1b19" />
-            </TresMesh>
-            <TresMesh :position="[0.47, 2.33, -1.09]">
-              <TresSphereGeometry :args="[0.05, 12, 12]" />
-              <TresMeshBasicMaterial color="#fbbf24" />
-            </TresMesh>
-          </TresGroup>
-        </TresCanvas>
-        <p class="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase lg:block">Drag to explore</p>
-      </div>
+      <!-- The campus floats gently; clicking it opens the university website -->
+      <a
+        :href="universityUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Yogyakarta State University website (opens in a new tab)"
+        class="uny-link mx-auto mt-12 block w-full max-w-md focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent lg:absolute lg:top-1/2 lg:right-0 lg:z-20 lg:mt-0 lg:w-[42vw] lg:max-w-[680px] lg:-translate-y-1/2"
+      >
+        <img
+          src="/education/uny.png"
+          alt=""
+          width="531"
+          height="398"
+          draggable="false"
+          class="uny-image h-auto w-full"
+        />
+      </a>
     </div>
   </section>
 </template>
+
+<style scoped>
+.uny-image {
+  transform-origin: 50% 80%;
+  filter: drop-shadow(0 26px 22px rgb(28 27 25 / 0.28)) drop-shadow(0 6px 6px rgb(28 27 25 / 0.18));
+  animation: uny-float 6s ease-in-out infinite;
+  transition: scale 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15), rotate 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15), filter 0.45s ease;
+}
+@media (hover: hover) {
+  .uny-link:hover .uny-image {
+    scale: 1.05;
+    rotate: -1.5deg;
+    filter: drop-shadow(0 36px 28px rgb(28 27 25 / 0.32)) drop-shadow(0 8px 8px rgb(28 27 25 / 0.2));
+  }
+}
+.uny-link:active .uny-image { scale: 0.98; }
+@keyframes uny-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uny-image { animation: none; transition: none; }
+}
+
+.education-backdrop {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 70%, transparent);
+}
+</style>

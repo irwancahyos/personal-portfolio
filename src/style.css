@@ -3,7 +3,6 @@
 @theme {
   --color-paper: #f8f7f4;
   --color-paper-2: #f7f6f2;
-  --color-outer: #d8d5cc;
   --color-ink: #1c1b19;
   --color-ink-2: #5e5b54;
   --color-ink-3: #6f6b62;
@@ -13,22 +12,54 @@
 }
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: Geist, ui-sans-serif, system-ui, sans-serif;
   color: var(--color-ink);
-  background: var(--color-outer);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-width: 320px;
+  min-height: 100svh;
+  background: linear-gradient(135deg, var(--color-paper), var(--color-paper-2)) fixed;
 }
 
 @layer components {
-  .card-surface {
-    background: linear-gradient(135deg, var(--color-paper), var(--color-paper-2));
+  .section-title {
+    /* Centred on phones, aligned with the content from the small breakpoint up */
+    @apply text-center text-4xl font-semibold tracking-[-0.055em] text-ink sm:text-left sm:text-5xl lg:text-6xl;
+  }
+}
+
+/* Letter-by-letter orange sweep with a small hop; used inside any .hop-trigger */
+.hop-letter {
+  display: inline-block;
+  color: inherit;
+  transition: color 220ms ease;
+  transition-delay: calc(var(--i) * 40ms);
+}
+.hop-trigger:hover .hop-letter,
+.hop-trigger:focus-visible .hop-letter {
+  color: var(--hop-color, var(--color-accent-ink));
+  animation: hop-letter 420ms ease-out calc(var(--i) * 40ms) both;
+}
+@keyframes hop-letter {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hop-letter { transition-delay: 0ms; }
+  .hop-trigger:hover .hop-letter,
+  .hop-trigger:focus-visible .hop-letter { animation: none; }
+  html {
+    scroll-behavior: auto;
   }
 }
