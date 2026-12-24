@@ -160,7 +160,7 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
 <template>
   <section tabindex="-1" aria-label="Projects" class="relative z-10 flex min-h-0 flex-1 overflow-hidden px-6 py-10 sm:px-12 lg:items-center lg:px-16 lg:py-0">
     <div class="flex min-h-0 w-full max-w-6xl flex-1 flex-col">
-      <p class="shrink-0 text-sm font-semibold tracking-[0.14em] text-violet-300 uppercase">Projects</p>
+      <p class="shrink-0 text-sm font-semibold tracking-[0.14em] text-accent-ink uppercase">Projects</p>
 
       <div ref="emblaRef" class="embla mt-5 min-h-0 flex-1 overflow-hidden">
         <div class="embla-track flex h-full touch-pan-y">
@@ -240,7 +240,7 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
             :key="project.id"
             type="button"
             class="h-1.5 rounded-full transition"
-            :class="index === activeIndex ? 'w-5 bg-violet-300' : 'w-1.5 bg-white/25'"
+            :class="index === activeIndex ? 'w-5 bg-accent' : 'w-1.5 bg-ink/20'"
             :aria-label="`Show ${project.title}`"
             :aria-current="index === activeIndex ? 'true' : undefined"
             @click="selectProject(index)"
@@ -277,7 +277,7 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
   width: min(76vw, 310px);
   aspect-ratio: 0.72;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.13);
+  border: 1px solid rgb(28 27 25 / 0.12);
   border-radius: 1.25rem;
   background: #0d1421;
   color: #f8fafc;
@@ -287,15 +287,15 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
     rotate(var(--fan-rotate))
     scale(var(--fan-scale));
   transform-origin: 50% 115%;
-  box-shadow: 0 24px 48px rgb(0 0 0 / 0.38);
+  box-shadow: 0 24px 48px rgb(28 27 25 / 0.2);
   will-change: transform, opacity;
 }
 
 .project-card-active {
-  border-color: rgb(196 181 253 / 0.52);
+  border-color: rgb(255 90 31 / 0.6);
   box-shadow:
-    0 30px 60px rgb(0 0 0 / 0.48),
-    0 0 44px rgb(124 58 237 / 0.13);
+    0 30px 60px rgb(28 27 25 / 0.28),
+    0 0 44px rgb(255 90 31 / 0.14);
 }
 
 .project-card-select {
@@ -309,7 +309,7 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
 }
 
 .project-card-select:focus-visible {
-  outline: 2px solid #c4b5fd;
+  outline: 2px solid #ff5a1f;
   outline-offset: -4px;
 }
 
@@ -367,7 +367,7 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
   margin-top: 0.55rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #c4b5fd;
+  color: #ff8a5c;
 }
 
 .project-technologies {
@@ -398,13 +398,13 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
 }
 
 .project-link:hover {
-  border-color: rgb(196 181 253 / 0.5);
-  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 138 92 / 0.7);
+  background: rgb(255 255 255 / 0.12);
   color: white;
 }
 
 .project-link:focus-visible {
-  outline: 2px solid #c4b5fd;
+  outline: 2px solid #ff5a1f;
   outline-offset: 2px;
 }
 
@@ -425,13 +425,13 @@ function selectProject(index: number) { emblaApi.value?.scrollTo(index) }
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  color: #94a3b8;
+  color: var(--color-ink-3);
   transition: background 0.2s, color 0.2s;
 }
 
 .carousel-arrow:hover {
-  background: rgb(255 255 255 / 0.08);
-  color: white;
+  background: rgb(28 27 25 / 0.06);
+  color: var(--color-ink);
 }
 
 @media (min-width: 1024px) {

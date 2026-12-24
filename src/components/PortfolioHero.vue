@@ -45,14 +45,14 @@ onUnmounted(() => { trailZone.value?.removeEventListener('pointermove', addBubbl
 </script>
 
 <template>
-  <div class="min-h-svh bg-[#17191e] lg:bg-[#717b90] lg:p-10">
-    <div ref="trailZone" class="relative mx-auto flex h-svh w-full max-w-7xl flex-col overflow-hidden bg-[#17191e] text-white lg:h-auto lg:min-h-[calc(100svh-5rem)] lg:flex-row lg:justify-normal lg:rounded-[3rem] lg:border lg:border-white/10 lg:shadow-2xl lg:shadow-black/35">
-      <div v-if="canAnimate" class="surface-gloss pointer-events-none absolute inset-0 z-40" :style="{ '--gloss-x': `${glossPosition.x}%`, '--gloss-y': `${glossPosition.y}%`, '--gloss-angle': glossAngle }" aria-hidden="true"></div>
+  <div class="min-h-svh card-surface lg:bg-none lg:bg-outer lg:p-10">
+    <div ref="trailZone" class="relative mx-auto flex h-svh w-full max-w-7xl flex-col overflow-hidden card-surface text-ink lg:h-auto lg:min-h-[calc(100svh-5rem)] lg:flex-row lg:justify-normal lg:rounded-[3rem] lg:border lg:border-line lg:shadow-2xl lg:shadow-black/12">
+      <div v-if="canAnimate" class="surface-gloss pointer-events-none absolute inset-0 z-0" :style="{ '--gloss-x': `${glossPosition.x}%`, '--gloss-y': `${glossPosition.y}%`, '--gloss-angle': glossAngle }" aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0 z-50" aria-hidden="true"><span v-for="particle in particles" :key="particle.id" class="trail-bubble absolute" :style="{ left: `${particle.x}px`, top: `${particle.y}px` }" @animationend="removeBubble(particle.id)"></span></div>
       <Transition :name="viewTransition" mode="out-in" @before-leave="hideLeavingCanvas" @after-enter="focusView">
         <div v-if="activeView === 'home'" key="home" class="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col justify-center overflow-y-auto lg:flex-row lg:items-center lg:overflow-visible">
-          <main id="home" tabindex="-1" class="px-6 py-14 sm:pl-12 sm:pr-0 sm:py-20 lg:min-h-[32rem] lg:min-w-0 lg:basis-3/5 lg:pl-16 lg:pr-0"><div class="max-w-3xl"><p class="text-3xl font-bold tracking-[0.12em] text-violet-300 sm:text-4xl">I'm</p><h1 class="mt-1 text-5xl font-semibold tracking-[-0.055em] text-white sm:text-6xl lg:text-8xl">Irwan Cahyo Saputro</h1><p class="mt-7 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">I'm a front-end developer who creates smooth, visually engaging web experiences. I turn ideas into responsive interfaces that are clear, fast, and easy to use while continually learning and solving real problems.</p></div></main>
-          <div class="relative hidden min-w-0 lg:flex lg:basis-2/5 lg:items-center lg:justify-center"><img src="/profile/new-profile.png" alt="Portrait of Irwan Cahyo Saputro" width="315" height="323" class="w-full max-w-[15rem] object-contain lg:max-w-[19rem]" decoding="async" /><div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-[#17191e] to-transparent"></div></div>
+          <main id="home" tabindex="-1" class="px-6 py-14 sm:pl-12 sm:pr-0 sm:py-20 lg:min-h-[32rem] lg:min-w-0 lg:basis-3/5 lg:pl-16 lg:pr-0"><div class="max-w-3xl"><p class="text-3xl font-bold tracking-[0.12em] text-accent-ink sm:text-4xl">I'm</p><h1 class="mt-1 text-5xl font-semibold tracking-[-0.055em] text-ink sm:text-6xl lg:text-8xl">Irwan Cahyo Saputro</h1><p class="mt-7 max-w-xl text-base leading-7 text-ink-2 sm:text-lg sm:leading-8">I'm a front-end developer who creates smooth, visually engaging web experiences. I turn ideas into responsive interfaces that are clear, fast, and easy to use while continually learning and solving real problems.</p></div></main>
+          <div class="relative hidden min-w-0 lg:flex lg:basis-2/5 lg:items-center lg:justify-center"><img src="/profile/new-profile.png" alt="Portrait of Irwan Cahyo Saputro" width="315" height="323" class="w-full max-w-[15rem] object-contain lg:max-w-[19rem]" decoding="async" /><div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-paper-2 to-transparent"></div></div>
         </div>
         <ExperiencePage v-else-if="activeView === 'experience'" key="experience" />
         <EducationPage v-else-if="activeView === 'education'" key="education" />
@@ -60,7 +60,7 @@ onUnmounted(() => { trailZone.value?.removeEventListener('pointermove', addBubbl
         <SkillsPage v-else-if="activeView === 'skills'" key="skills" />
         <ProjectsPage v-else key="projects" />
       </Transition>
-      <aside class="relative z-45 flex h-[56px] shrink-0 items-center justify-center gap-4 bg-transparent px-4 sm:gap-5 lg:relative lg:order-first lg:inset-auto lg:h-auto lg:w-20 lg:flex-col lg:justify-center lg:gap-8 lg:border-r lg:border-white/10 lg:px-0 lg:py-8" aria-label="Section shortcuts">
+      <aside class="relative z-45 flex h-[56px] shrink-0 items-center justify-center gap-4 bg-transparent px-4 sm:gap-5 lg:relative lg:order-first lg:inset-auto lg:h-auto lg:w-20 lg:flex-col lg:justify-center lg:gap-8 lg:border-r lg:border-line lg:px-0 lg:py-8" aria-label="Section shortcuts">
         <button type="button" :aria-pressed="activeView === 'home'" aria-label="Profile" class="rail-button" @click="navigateTo('home')"><UserRound :size="18" :stroke-width="1.6" aria-hidden="true" /><span class="sr-only">Profile</span><span class="rail-tooltip">Profile</span></button>
         <button type="button" :aria-pressed="activeView === 'experience'" aria-label="Experience" class="rail-button" @click="navigateTo('experience')"><BriefcaseBusiness :size="18" :stroke-width="1.6" aria-hidden="true" /><span class="sr-only">Experience</span><span class="rail-tooltip">Experience</span></button>
         <button type="button" :aria-pressed="activeView === 'education'" aria-label="Education" class="rail-button" @click="navigateTo('education')"><GraduationCap :size="18" :stroke-width="1.6" aria-hidden="true" /><span class="sr-only">Education</span><span class="rail-tooltip">Education</span></button>
@@ -74,16 +74,17 @@ onUnmounted(() => { trailZone.value?.removeEventListener('pointermove', addBubbl
 
 <style scoped>
 @property --gloss-angle { syntax: '<angle>'; inherits: false; initial-value: 125deg; }
-.surface-gloss { background-image: radial-gradient(65% 65% at var(--gloss-x) var(--gloss-y), rgb(255 255 255 / 1.5%), rgb(196 181 253 / .75%) 40%, transparent 70%), linear-gradient(var(--gloss-angle), transparent 30%, rgb(255 255 255 / 1%) 45%, rgb(196 181 253 / .5%) 50%, transparent 65%); background-size: 140% 140%, 260% 260%; background-position: 0 0, var(--gloss-x) var(--gloss-y); transition: background-position 500ms ease-out, --gloss-angle 500ms ease-out; }
+.surface-gloss { background-image: radial-gradient(60% 60% at var(--gloss-x) var(--gloss-y), rgb(255 255 255 / 55%), rgb(255 255 255 / 18%) 40%, transparent 70%), linear-gradient(var(--gloss-angle), transparent 30%, rgb(255 255 255 / 70%) 44%, rgb(255 90 31 / 6%) 52%, rgb(28 27 25 / 3%) 58%, transparent 66%); background-size: 140% 140%, 260% 260%; background-position: 0 0, var(--gloss-x) var(--gloss-y); transition: background-position 500ms ease-out, --gloss-angle 500ms ease-out; }
 .view-forward-enter-active, .view-forward-leave-active, .view-back-enter-active, .view-back-leave-active { transition: opacity 280ms ease; }
 .view-forward-enter-from, .view-forward-leave-to, .view-back-enter-from, .view-back-leave-to { opacity: 0; }
 .view-forward-leave :deep(canvas), .view-back-leave :deep(canvas) { display: none; }
-.rail-button { position: relative; display: flex; height: 2.25rem; width: 2.25rem; align-items: center; justify-content: center; border-radius: 9999px; color: #94a3b8; transition: color .2s, background .2s; }
-.rail-button:hover { color: white; background: rgb(255 255 255 / .08); }
-.rail-button:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
-.rail-tooltip { pointer-events: none; position: absolute; left: 100%; margin-left: .75rem; display: none; white-space: nowrap; border-radius: .375rem; background: #020617; padding: .25rem .5rem; font-size: .75rem; font-weight: 500; color: white; box-shadow: 0 10px 15px rgb(0 0 0 / .2); }
+.rail-button { position: relative; display: flex; height: 2.25rem; width: 2.25rem; align-items: center; justify-content: center; border-radius: 9999px; color: var(--color-ink-3); transition: color .2s, background .2s; }
+.rail-button:hover { color: var(--color-ink); background: rgb(28 27 25 / .06); }
+.rail-button[aria-pressed="true"] { color: var(--color-accent-ink); background: rgb(255 90 31 / .12); }
+.rail-button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.rail-tooltip { pointer-events: none; position: absolute; left: 100%; margin-left: .75rem; display: none; white-space: nowrap; border-radius: .375rem; background: var(--color-ink); padding: .25rem .5rem; font-size: .75rem; font-weight: 500; color: var(--color-paper); box-shadow: 0 10px 15px rgb(0 0 0 / .15); }
 @media (min-width: 1024px) { .rail-button:hover .rail-tooltip, .rail-button:focus-visible .rail-tooltip { display: block; } }
 @media (prefers-reduced-motion: reduce) { .view-forward-enter-active, .view-forward-leave-active, .view-back-enter-active, .view-back-leave-active { transition-duration: 1ms; } }
-.trail-bubble { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 9999px; background: radial-gradient(circle at 30% 30%, #ddd6fe, #7c3aed 70%); animation: bubble-trail 650ms ease-out forwards; will-change: transform, opacity; }
+.trail-bubble { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 9999px; background: radial-gradient(circle at 30% 30%, #ffb08a, #ff5a1f 70%); animation: bubble-trail 650ms ease-out forwards; will-change: transform, opacity; }
 @keyframes bubble-trail { from { transform: translateY(0) scale(1); opacity: .8; } to { transform: translateY(-28px) scale(.3); opacity: 0; } }
 </style>

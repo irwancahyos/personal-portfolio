@@ -1,9 +1,21 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-paper: #f8f7f4;
+  --color-paper-2: #f7f6f2;
+  --color-outer: #d8d5cc;
+  --color-ink: #1c1b19;
+  --color-ink-2: #5e5b54;
+  --color-ink-3: #6f6b62;
+  --color-accent: #ff5a1f;
+  --color-accent-ink: #c2410c;
+  --color-line: rgb(28 27 25 / 0.1);
+}
+
 :root {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #f8fafc;
-  background: #717b90;
+  color: var(--color-ink);
+  background: var(--color-outer);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -13,4 +25,10 @@
 body {
   margin: 0;
   min-width: 320px;
+}
+
+@layer components {
+  .card-surface {
+    background: linear-gradient(135deg, var(--color-paper), var(--color-paper-2));
+  }
 }

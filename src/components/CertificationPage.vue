@@ -58,7 +58,7 @@ const certifications = [
 <template>
   <section tabindex="-1" aria-label="Certification" class="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden px-6 pt-10 pb-0 sm:px-12 lg:overflow-visible lg:px-16 lg:pt-20 lg:pb-0">
     <div class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col">
-      <h1 class="text-sm font-semibold tracking-[0.14em] text-violet-300 uppercase">Certification</h1>
+      <h1 class="text-sm font-semibold tracking-[0.14em] text-accent-ink uppercase">Certification</h1>
 
       <div class="cards-scroll mt-8 min-h-0 max-h-[calc(100svh-84px)] overflow-y-auto lg:mt-16 lg:max-h-none lg:overflow-visible">
         <div class="certification-grid grid grid-cols-1 gap-3 sm:gap-4 lg:relative lg:mx-auto lg:block lg:h-[440px] lg:w-[640px]">
@@ -69,15 +69,15 @@ const certifications = [
             target="_blank"
             rel="noopener noreferrer"
             :aria-label="`Open ${certificate.title} credential`"
-            class="certification-card group flex aspect-square flex-col items-center justify-center rounded-2xl border border-white/10 p-5 text-center outline-none transition duration-300 hover:border-white/25 hover:shadow-lg hover:shadow-black/25 focus-visible:outline-2 focus-visible:outline-violet-300 lg:absolute lg:h-48 lg:w-48 lg:p-5"
+            class="certification-card group flex aspect-square flex-col items-center justify-center rounded-2xl border border-line p-5 text-center outline-none transition duration-300 hover:border-ink/25 hover:shadow-lg hover:shadow-black/12 focus-visible:outline-2 focus-visible:outline-accent lg:absolute lg:h-48 lg:w-48 lg:p-5"
             :class="`tone-${certificate.tone}`"
           >
-            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-white transition group-hover:bg-white/20 lg:h-9 lg:w-9">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/70 text-ink transition group-hover:bg-white lg:h-9 lg:w-9">
               <component :is="certificate.icon" :size="30" :stroke-width="1.6" aria-hidden="true" />
             </div>
-            <h2 class="mt-6 text-2xl font-semibold text-white lg:mt-3 lg:text-sm">{{ certificate.title }}</h2>
-            <p class="mt-3 text-base text-white/75 lg:mt-1 lg:text-[10px]">{{ certificate.issuer }}</p>
-            <p class="mt-6 text-sm font-semibold tracking-[0.14em] text-white/65 uppercase lg:mt-3 lg:text-[10px]">{{ certificate.year }}</p>
+            <h2 class="mt-6 text-2xl font-semibold text-ink lg:mt-3 lg:text-sm">{{ certificate.title }}</h2>
+            <p class="mt-3 text-base text-ink/75 lg:mt-1 lg:text-[10px]">{{ certificate.issuer }}</p>
+            <p class="mt-6 text-sm font-semibold tracking-[0.14em] text-ink/65 uppercase lg:mt-3 lg:text-[10px]">{{ certificate.year }}</p>
           </a>
         </div>
       </div>
@@ -86,11 +86,11 @@ const certifications = [
 </template>
 
 <style scoped>
-.tone-violet { background: linear-gradient(145deg, #332071, #6b3dd4); }
-.tone-teal { background: linear-gradient(145deg, #123d43, #19696a); }
-.tone-amber { background: linear-gradient(145deg, #4d261a, #8a4d29); }
-.tone-magenta { background: linear-gradient(145deg, #622052, #b5478a); }
-.tone-blue { background: linear-gradient(145deg, #182a60, #2763a6); }
+.tone-violet { background: linear-gradient(145deg, #ece8fb, #ddd5f6); }
+.tone-teal { background: linear-gradient(145deg, #e0f0ee, #cfe6e3); }
+.tone-amber { background: linear-gradient(145deg, #fbe9d6, #f6d9bb); }
+.tone-magenta { background: linear-gradient(145deg, #f8e4ee, #f0d0e1); }
+.tone-blue { background: linear-gradient(145deg, #e1eaf8, #cfdcf2); }
 
 @media (min-width: 1024px) {
   .certification-card:nth-child(1) { top: 0; left: 112px; transform: rotate(-3deg); z-index: 3; }

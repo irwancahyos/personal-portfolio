@@ -159,19 +159,19 @@ onUnmounted(() => {
 <template>
   <section tabindex="-1" aria-label="Skills" class="relative z-10 flex min-h-0 flex-1 flex-col overflow-visible px-6 py-10 sm:px-12 lg:overflow-hidden lg:px-16 lg:pt-20 lg:pb-0">
     <div class="flex min-h-0 w-full max-w-5xl flex-1 flex-col">
-      <p class="text-sm font-semibold tracking-[0.14em] text-violet-300 uppercase">Skills</p>
-      <p class="mt-2 text-xs text-slate-500 lg:hidden">Tap an axis to open details</p>
+      <p class="text-sm font-semibold tracking-[0.14em] text-accent-ink uppercase">Skills</p>
+      <p class="mt-2 text-xs text-ink-3 lg:hidden">Tap an axis to open details</p>
       <div class="relative mt-8 flex min-h-0 flex-1 items-center self-center lg:hidden">
         <svg viewBox="0 0 280 280" class="mx-auto block w-full max-w-[320px] overflow-visible">
-          <g fill="none" stroke="rgb(255 255 255 / 0.12)">
+          <g fill="none" stroke="rgb(28 27 25 / 0.14)">
             <polygon points="140,72 199,106 199,174 140,208 81,174 81,106" />
             <polygon points="140,96 178,118 178,162 140,184 102,162 102,118" />
             <polygon points="140,118 159,129 159,151 140,162 121,151 121,129" />
             <line x1="140" y1="140" x2="140" y2="56" /><line x1="140" y1="140" x2="213" y2="98" /><line x1="140" y1="140" x2="213" y2="182" />
             <line x1="140" y1="140" x2="140" y2="224" /><line x1="140" y1="140" x2="67" y2="182" /><line x1="140" y1="140" x2="67" y2="98" />
           </g>
-          <polygon points="140,78 192,110 177,161 140,187 104,160 92,112" fill="rgb(124 58 237 / 0.22)" stroke="#c4b5fd" stroke-width="2" />
-          <g fill="#c4b5fd"><circle cx="140" cy="78" r="3" /><circle cx="192" cy="110" r="3" /><circle cx="177" cy="161" r="3" /><circle cx="140" cy="187" r="3" /><circle cx="104" cy="160" r="3" /><circle cx="92" cy="112" r="3" /></g>
+          <polygon points="140,78 192,110 177,161 140,187 104,160 92,112" fill="rgb(255 90 31 / 0.16)" stroke="#ff5a1f" stroke-width="2" />
+          <g fill="#ff5a1f"><circle cx="140" cy="78" r="3" /><circle cx="192" cy="110" r="3" /><circle cx="177" cy="161" r="3" /><circle cx="140" cy="187" r="3" /><circle cx="104" cy="160" r="3" /><circle cx="92" cy="112" r="3" /></g>
           <g v-for="(category, index) in categories" :key="category.label" class="radar-label" tabindex="0" role="button" :aria-label="`Open ${category.label} skills`" @click="openCategory(category)" @keydown.enter="openCategory(category)" @keydown.space.prevent="openCategory(category)">
             <rect v-if="index === 0" x="105" y="26" width="70" height="26" fill="transparent" />
             <rect v-else-if="index === 1" x="195" y="72" width="85" height="26" fill="transparent" />
@@ -189,18 +189,18 @@ onUnmounted(() => {
         </svg>
       </div>
       <div ref="arena" class="relative mt-6 hidden min-h-0 flex-1 overflow-hidden lg:block" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="endDrag">
-        <button v-for="category in categories" :key="category.label" type="button" class="skill-bubble absolute flex touch-none select-none items-center justify-center rounded-full border border-white/15 bg-violet-400/10 px-3 text-center text-xs font-semibold text-white shadow-[inset_0_1px_0_rgb(255,255,255,0.16),0_12px_24px_rgb(0,0,0,0.18)] cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-violet-300" :class="{ 'z-10': draggingLabel === category.label }" :style="{ width: `${category.radius * 2}px`, height: `${category.radius * 2}px`, left: `${category.x * 100}%`, top: `${category.y * 100}%`, transform: 'translate(-50%, -50%)' }" @pointerdown="startDrag(category, $event)">{{ category.label }}</button>
+        <button v-for="category in categories" :key="category.label" type="button" class="skill-bubble absolute flex touch-none select-none items-center justify-center rounded-full border border-line bg-white/70 px-3 text-center text-xs font-semibold text-ink shadow-[inset_0_1px_0_rgb(255,255,255,0.9),0_12px_24px_rgb(28,27,25,0.10)] cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-accent" :class="{ 'z-10': draggingLabel === category.label }" :style="{ width: `${category.radius * 2}px`, height: `${category.radius * 2}px`, left: `${category.x * 100}%`, top: `${category.y * 100}%`, transform: 'translate(-50%, -50%)' }" @pointerdown="startDrag(category, $event)">{{ category.label }}</button>
       </div>
     </div>
 
     <Transition name="skills-modal" @after-leave="onModalAfterLeave">
-      <div v-if="selectedCategory" class="absolute inset-0 z-50 flex items-center justify-center bg-[#17191e]/80 p-6 backdrop-blur-sm" @click.self="closeModal">
-        <section role="dialog" aria-modal="true" :aria-label="selectedCategory.label" class="skills-modal-panel flex max-h-full w-full max-w-xl flex-col rounded-2xl border border-white/10 bg-[#1c1c20] p-6 shadow-2xl shadow-black/40">
+      <div v-if="selectedCategory" class="absolute inset-0 z-50 flex items-center justify-center bg-paper/80 p-6 backdrop-blur-sm" @click.self="closeModal">
+        <section role="dialog" aria-modal="true" :aria-label="selectedCategory.label" class="skills-modal-panel flex max-h-full w-full max-w-xl flex-col rounded-2xl border border-line bg-paper p-6 shadow-2xl shadow-black/20">
           <div class="flex items-start justify-between gap-4">
-            <div><p class="text-sm font-semibold tracking-[0.14em] text-violet-300 uppercase">Skills</p><h1 class="mt-2 text-2xl font-semibold text-white">{{ selectedCategory.label }}</h1></div>
-            <button type="button" class="rounded-full p-2 text-slate-400 transition hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-violet-300" aria-label="Close skills details" @click="closeModal">×</button>
+            <div><p class="text-sm font-semibold tracking-[0.14em] text-accent-ink uppercase">Skills</p><h1 class="mt-2 text-2xl font-semibold text-ink">{{ selectedCategory.label }}</h1></div>
+            <button type="button" class="rounded-full p-2 text-ink-3 transition hover:bg-ink/5 hover:text-ink focus-visible:outline-2 focus-visible:outline-accent" aria-label="Close skills details" @click="closeModal">×</button>
           </div>
-          <ul class="mt-6 min-h-0 overflow-y-auto text-sm leading-7 text-slate-300 sm:grid sm:grid-cols-2 sm:gap-x-8"><li v-for="skill in selectedCategory.skills" :key="skill">{{ skill }}</li></ul>
+          <ul class="mt-6 min-h-0 overflow-y-auto text-sm leading-7 text-ink-2 sm:grid sm:grid-cols-2 sm:gap-x-8"><li v-for="skill in selectedCategory.skills" :key="skill">{{ skill }}</li></ul>
         </section>
       </div>
     </Transition>
@@ -208,9 +208,9 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.radar-label { cursor: pointer; fill: #e2e8f0; font-size: 11px; font-weight: 600; }
+.radar-label { cursor: pointer; fill: var(--color-ink-2); font-size: 11px; font-weight: 600; }
 .radar-label:focus { outline: none; }
-.radar-label:focus text, .radar-label:hover text { fill: #c4b5fd; }
+.radar-label:focus text, .radar-label:hover text { fill: var(--color-accent-ink); }
 .skill-bubble { will-change: transform; }
 .skills-modal-enter-active, .skills-modal-leave-active { transition: opacity 180ms ease; }
 .skills-modal-enter-from, .skills-modal-leave-to { opacity: 0; }
